@@ -1,0 +1,135 @@
+[project]
+name = "port-disruption"
+version = "0.0.1"
+description = "Does flood extent (and/or) power outage severity predict post hurricane recovery time for ports? Can remote sensing based signals predict recovery time?"
+authors = [{ name = "David Quigley", email = "d_quigley1@salemstate.edu" }]
+readme = "README.md"
+keywords = ['python']
+requires-python = ">=3.10,<3.15"
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+ "asf-search>=14.1.1",
+ "gdacs-api>=2.0.0",
+ "geopandas>=1.1.4",
+ "ipykernel>=7.3.0",
+ "nbconvert[webpdf]>=7.17.2",
+ "openbb-imf>=3.0.0",
+ "pandas",
+ "pandas-stubs~=2.3.3",
+ "python-dateutil>=3.0.0",
+ "rasterio>=1.4.4",
+ "shapely>=2.1.2",
+ "sturm-flood",
+ "tqdm>=4.70.1",
+]
+
+[project.urls]
+Homepage = "https://dquig.github.io/port-disruption/"
+Repository = "https://github.com/dquig/port-disruption"
+Documentation = "https://dquig.github.io/port-disruption/"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pre-commit>=4.5.1",
+    "tox-uv>=1.33.4",
+    "deptry>=0.25.1",
+    "mypy>=1.19.1",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.15.7",
+    "zensical>=0.0.26",
+    "mkdocstrings-python>=1.0.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/port_disruption"]
+
+[tool.mypy]
+files = ["src"]
+disallow_untyped_defs = true
+disallow_any_unimported = true
+no_implicit_optional = true
+check_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+show_error_codes = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+fix = true
+
+[tool.ruff.lint]
+select = [
+    # flake8-2020
+    "YTT",
+    # flake8-bandit
+    "S",
+    # flake8-bugbear
+    "B",
+    # flake8-builtins
+    "A",
+    # flake8-comprehensions
+    "C4",
+    # flake8-debugger
+    "T10",
+    # flake8-simplify
+    "SIM",
+    # isort
+    "I",
+    # mccabe
+    "C90",
+    # pycodestyle
+    "E", "W",
+    # pyflakes
+    "F",
+    # pygrep-hooks
+    "PGH",
+    # pyupgrade
+    "UP",
+    # ruff
+    "RUF",
+    # tryceratops
+    "TRY",
+]
+ignore = [
+    # LineTooLong
+    "E501",
+    # DoNotAssignLambda
+    "E731",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.ruff.format]
+preview = true
+
+[tool.coverage.report]
+skip_empty = true
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+
+[tool.uv.sources]
+deepsarflood = { git = "https://github.com/dquig/DeepSARFlood.git", rev = "master" }
+sturm-flood = { git = "https://github.com/dquig/STURM-Flood.git", rev = "main" }
+
